@@ -4,31 +4,33 @@ import gsap from "gsap";
 import { useEffect } from "react";
 
 export default function Box() {
-  
+
   useEffect(()=>{
 
-    gsap.to(".box", {
-      x: 900,
-      duration: 1.5,
-      repeat: -1,
-      rotation: 360,
-      yoyo: true,
-      ease: "power1.inOut",
-      stagger: {
-        each: 0.2,
-        from: "start"
-      }
-    })
+    const tl = gsap.timeline();
+
+    tl.to(".box1", {
+      x: 200,
+      duration: 1,
+    });
+
+    tl.to(".box2", {
+      x: 200,
+      duration: 1,
+    });
+
+    tl.to(".box3", {
+      x: 200,
+      duration: 1,
+    });
 
   }, [])
 
     return (
         <div className="p-20">
-         <div className="box w-20 h-20 bg-green-300 rounded mb-3"></div>
-         <div className="box w-20 h-20 bg-green-300 rounded mb-3"></div>
-         <div className="box w-20 h-20 bg-green-300 rounded mb-3"></div>
-         <div className="box w-20 h-20 bg-green-300 rounded mb-3"></div>
-         <div className="box w-20 h-20 bg-green-300 rounded"></div>
+         <div className="box1 w-20 h-20 bg-green-300 rounded mb-3"></div>
+         <div className="box2 w-20 h-20 bg-green-300 rounded mb-3"></div>
+         <div className="box3 w-20 h-20 bg-green-300 rounded mb-3"></div>
         </div>
     );
 }
